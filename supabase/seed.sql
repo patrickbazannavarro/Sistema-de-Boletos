@@ -62,8 +62,10 @@ declare
   v_hour integer;
   v_slot integer;
   v_day integer;
+  v_price_mult numeric(10,4);
   v_days constant integer := 14;
   v_hours constant integer[] := array[6,11,16];
+  v_hour_mult constant numeric[] := array[0.82,1.00,1.20];
 begin
   for r in
     select origin, dest, duration_min, eco, model, airlines, rn
@@ -107,15 +109,27 @@ begin
     select id into v_origin from public.airports where code = r.origin;
     select id into v_dest from public.airports where code = r.dest;
 
-    v_base_eco := r.eco;
-    v_base_bus := round(r.eco * 1.8, 2);
-    v_base_first := round(r.eco * 2.6, 2);
-
     for v_day in 1..v_days loop
       for v_slot in 1..3 loop
         v_airline_code := r.airlines[v_slot];
         select id into v_airline from public.airlines where code = v_airline_code;
         v_hour := v_hours[v_slot] + (r.rn::int % 3);
+
+        -- Precio segun la hora: temprano mas barato, tarde mas caro.
+        -- Multiplicador por aerolinea para simular competencia sin romper el orden por horario.
+        v_price_mult := v_hour_mult[v_slot] *
+          case v_airline_code
+            when 'H2' then 0.94
+            when 'AV' then 0.97
+            when 'LA' then 1.00
+            when 'AM' then 1.01
+            when 'CM' then 1.03
+            when 'IB' then 1.06
+            else 1.00 end;
+
+        v_base_eco := round(r.eco * v_price_mult, 2);
+        v_base_bus := round(v_base_eco * 1.8, 2);
+        v_base_first := round(v_base_eco * 2.6, 2);
 
         v_dep := date_trunc('day', now())
           + (v_day || ' days')::interval
@@ -131,7 +145,11 @@ begin
           v_airline, v_num, v_origin, v_dest, v_dep, v_arr, 'scheduled',
           v_base_eco, v_base_bus, v_base_first, 'USD', r.model, 36, 36
         )
-        on conflict (airline_id, flight_number, departure_at) do nothing;
+        on conflict (airline_id, flight_number, departure_at) do update
+          set base_price_economy = excluded.base_price_economy,
+              base_price_business = excluded.base_price_business,
+              base_price_first = excluded.base_price_first,
+              aircraft_model = excluded.aircraft_model;
       end loop;
     end loop;
   end loop;
@@ -154,6 +172,16 @@ cross join generate_series(1, 6) as row_i
 cross join unnest(array['A','B','C','D','E','F']) as col
 where f.departure_at >= date_trunc('day', now())
   and not exists (select 1 from public.seats s where s.flight_id = f.id);
+
+-- Sincroniza el precio de los asientos con el precio base del vuelo (aplica nuevos precios por horario).
+update public.seats s
+set price = case s.seat_class
+  when 'first' then f.base_price_first
+  when 'business' then f.base_price_business
+  else f.base_price_economy end
+from public.flights f
+where s.flight_id = f.id
+  and f.departure_at >= date_trunc('day', now());
 
 update public.flights f
 set total_seats = 36,
