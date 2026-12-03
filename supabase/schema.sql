@@ -1,4 +1,4 @@
-﻿-- AeroPerú - Esquema completo de base de datos para Supabase/Postgres
+-- AeroPerú - Esquema completo de base de datos para Supabase/Postgres
 -- Idempotente: se puede ejecutar varias veces sin errores.
 
 create extension if not exists pgcrypto;

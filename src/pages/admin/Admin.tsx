@@ -1,4 +1,4 @@
-﻿import { NavLink, Route, Routes } from 'react-router-dom'
+import { NavLink, Route, Routes } from 'react-router-dom'
 import { lazy } from 'react'
 
 const Dashboard = lazy(()=>import('./Dashboard'))

@@ -1,4 +1,4 @@
-﻿create or replace function public.search_flights(
+create or replace function public.search_flights(
 -- =========================
 -- RPC: BÚSQUEDA DE VUELOS
 -- =========================

@@ -1,4 +1,4 @@
-﻿import fs from 'node:fs/promises'
+import fs from 'node:fs/promises'
 import path from 'node:path'
 
 export interface MailMessage { to: string; subject: string; html: string; text?: string }
