@@ -10,7 +10,7 @@ export default function Register(){
     const {data,error}=await supabase.auth.signUp({email:form.email,password:form.password,options:{data:{full_name:form.fullName}}})
     setLoading(false)
     if(error) return setError(error.message)
-    if(data.session){ nav('/') } else { setMsg('Registro exitoso. Revisa tu correo si la confirmaci?n est? activada, o inicia sesión.') }
+    if(data.session){ nav('/') } else { setMsg('Registro exitoso. Revisa tu correo si la confirmación está activada, o inicia sesión.') }
   }
   return <div className="max-w-md mx-auto"><Card><h1 className="text-2xl font-bold mb-4">Crear cuenta</h1>
     <form onSubmit={onSubmit} className="space-y-3">

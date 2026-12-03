@@ -15,7 +15,7 @@ export default function BookingDetail(){
   }})
   const b:any=q.data
   if(q.isLoading) return <Card>Cargando...</Card>
-  if(q.error||!b) return <Card className="text-red-600">No se encontr? la reserva.</Card>
+  if(q.error||!b) return <Card className="text-red-600">No se encontró la reserva.</Card>
   return <div className="space-y-4">
     <Card>
       <div className="flex justify-between gap-4 flex-col md:flex-row">

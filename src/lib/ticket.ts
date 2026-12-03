@@ -11,7 +11,7 @@ export async function downloadTicketPdf(booking: any) {
   doc.rect(0, 0, 210, 28, 'F')
   doc.setTextColor(255,255,255)
   doc.setFontSize(20)
-  doc.text('AeroPer? - Boleto electrónico', 14, 18)
+  doc.text('AeroPerú - Boleto electrónico', 14, 18)
   doc.setTextColor(20,20,20)
   doc.setFontSize(12)
   let y = 42
@@ -28,6 +28,6 @@ export async function downloadTicketPdf(booking: any) {
   doc.addImage(qr, 'PNG', 150, 40, 40, 40)
   doc.setFontSize(10)
   doc.text('Presenta este código QR en el aeropuerto.', 14, 120)
-  doc.text('Documento generado por AeroPer? - pago simulado.', 14, 126)
+  doc.text('Documento generado por AeroPerú - pago simulado.', 14, 126)
   doc.save(`boleto-${booking.booking_code}.pdf`)
 }

@@ -103,7 +103,7 @@ export default function FlightDetail(){
         </div>
       ))}</div>
       <div className="mt-4 grid md:grid-cols-3 gap-3 items-end">
-        <div><Label>Cup?n (opcional)</Label><Input value={coupon} onChange={(e:any)=>setCoupon(e.target.value.toUpperCase())} placeholder="BIENVENIDO"/></div>
+        <div><Label>Cupón (opcional)</Label><Input value={coupon} onChange={(e:any)=>setCoupon(e.target.value.toUpperCase())} placeholder="BIENVENIDO"/></div>
         <div className="text-sm">Total estimado: <b>{formatCurrency(total,'USD')}</b> + extras</div>
         <div className="flex gap-2"><Button className="bg-slate-200 text-slate-900 hover:bg-slate-300" onClick={()=>setStep('seats')}>Volver</Button><Button onClick={submitBooking} disabled={passengers.some(p=>!p.first_name||!p.last_name||!p.document_number||!p.birth_date)}>Crear reserva</Button></div>
       </div>
