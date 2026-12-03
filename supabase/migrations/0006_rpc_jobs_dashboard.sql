@@ -19,7 +19,7 @@ begin
     where f.id in (select flight_id from public.bookings where id=r.id union select return_flight_id from public.bookings where id=r.id and return_flight_id is not null);
 
     insert into public.notifications(user_id,type,title,body,data)
-    select b.user_id,'system','Reserva expirada',format('Tu reserva %s expir? por falta de pago.',b.booking_code),jsonb_build_object('booking_id',b.id)
+    select b.user_id,'system','Reserva expirada',format('Tu reserva %s expiró por falta de pago.',b.booking_code),jsonb_build_object('booking_id',b.id)
     from public.bookings b where b.id=r.id;
 
     v_count := v_count + 1;
@@ -93,7 +93,7 @@ begin
   if v_booking.status <> 'paid' then raise exception 'Solo reservas pagadas pueden hacer check-in'; end if;
   select * into v_flight from public.flights where id=v_booking.flight_id;
   if v_flight.departure_at - now() > interval '24 hours' then raise exception 'Check-in disponible 24h antes del vuelo'; end if;
-  if v_flight.departure_at < now() then raise exception 'El vuelo ya parti?'; end if;
+  if v_flight.departure_at < now() then raise exception 'El vuelo ya partió'; end if;
   select * into v_checkin from public.checkins where booking_id=p_booking_id;
   if found then return jsonb_build_object('status','already_checked_in','boarding_pass_code',v_checkin.boarding_pass_code); end if;
   v_code := 'BP-' || upper(substr(replace(gen_random_uuid()::text,'-',''),1,10));
@@ -131,7 +131,7 @@ returns jsonb language sql stable security definer set search_path = public as $
     ),
     'top_routes', (
       select coalesce(jsonb_agg(row_to_json(t) order by t.revenue desc), '[]'::jsonb) from (
-        select ao.code||'-'||ad.code as route, ao.city||' ? '||ad.city as label,
+        select ao.code||'-'||ad.code as route, ao.city||' → '||ad.city as label,
           count(b.id) as bookings, sum(b.total_amount)::numeric(12,2) as revenue
         from public.bookings b
         join public.flights f on f.id=b.flight_id

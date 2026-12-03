@@ -1,3 +1,5 @@
+-- Se elimina primero para permitir cambiar el tipo de las columnas retornadas.
+drop function if exists public.search_flights(text, text, date, integer, public.seat_class, numeric, uuid, text, integer, integer);
 create or replace function public.search_flights(
   p_origin text,
   p_destination text,
@@ -12,7 +14,7 @@ create or replace function public.search_flights(
 )
 returns table (
   flight_id uuid, flight_number varchar, airline_name text, airline_code varchar,
-  origin_code char, origin_city text, destination_code char, destination_city text,
+  origin_code char(3), origin_city text, destination_code char(3), destination_city text,
   departure_at timestamptz, arrival_at timestamptz, duration_minutes integer,
   status public.flight_status, seat_class public.seat_class, price numeric,
   available_seats bigint, total_count bigint

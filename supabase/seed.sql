@@ -1,22 +1,22 @@
--- Seed AeroPer?
+-- Seed AeroPerú
 begin;
 
 insert into public.airports (code,name,city,country,timezone) values
-('LIM','Aeropuerto Internacional Jorge Ch?vez','Lima','Per?','America/Lima'),
-('CUZ','Aeropuerto Internacional Alejandro Velasco Astete','Cusco','Per?','America/Lima'),
-('AQP','Aeropuerto Internacional Rodr?guez Ball?n','Arequipa','Per?','America/Lima'),
-('PIU','Aeropuerto Internacional Capit?n FAP Guillermo Concha Iberico','Piura','Per?','America/Lima'),
-('IQT','Aeropuerto Internacional Coronel FAP Francisco Secada Vignetta','Iquitos','Per?','America/Lima'),
-('TPP','Aeropuerto Internacional Cadete FAP Guillermo del Castillo Paredes','Tarapoto','Per?','America/Lima'),
-('TRU','Aeropuerto Internacional Capit?n FAP Carlos Mart?nez de Pinillos','Trujillo','Per?','America/Lima'),
-('BOG','Aeropuerto Internacional El Dorado','Bogot?','Colombia','America/Bogota'),
-('MEX','Aeropuerto Internacional Benito Ju?rez','Ciudad de M?xico','M?xico','America/Mexico_City'),
-('SCL','Aeropuerto Internacional Arturo Merino Ben?tez','Santiago','Chile','America/Santiago'),
+('LIM','Aeropuerto Internacional Jorge Chávez','Lima','Perú','America/Lima'),
+('CUZ','Aeropuerto Internacional Alejandro Velasco Astete','Cusco','Perú','America/Lima'),
+('AQP','Aeropuerto Internacional Rodríguez Ballón','Arequipa','Perú','America/Lima'),
+('PIU','Aeropuerto Internacional Capitán FAP Guillermo Concha Iberico','Piura','Perú','America/Lima'),
+('IQT','Aeropuerto Internacional Coronel FAP Francisco Secada Vignetta','Iquitos','Perú','America/Lima'),
+('TPP','Aeropuerto Internacional Cadete FAP Guillermo del Castillo Paredes','Tarapoto','Perú','America/Lima'),
+('TRU','Aeropuerto Internacional Capitán FAP Carlos Martínez de Pinillos','Trujillo','Perú','America/Lima'),
+('BOG','Aeropuerto Internacional El Dorado','Bogotá','Colombia','America/Bogota'),
+('MEX','Aeropuerto Internacional Benito Juárez','Ciudad de México','México','America/Mexico_City'),
+('SCL','Aeropuerto Internacional Arturo Merino Benítez','Santiago','Chile','America/Santiago'),
 ('EZE','Aeropuerto Internacional Ministro Pistarini','Buenos Aires','Argentina','America/Argentina/Buenos_Aires'),
-('GRU','Aeropuerto Internacional de S?o Paulo-Guarulhos','S?o Paulo','Brasil','America/Sao_Paulo'),
+('GRU','Aeropuerto Internacional de São Paulo-Guarulhos','São Paulo','Brasil','America/Sao_Paulo'),
 ('MIA','Aeropuerto Internacional de Miami','Miami','Estados Unidos','America/New_York'),
-('MAD','Aeropuerto Adolfo Su?rez Madrid-Barajas','Madrid','Espa?a','Europe/Madrid'),
-('PTY','Aeropuerto Internacional de Tocumen','Ciudad de Panam?','Panam?','America/Panama'),
+('MAD','Aeropuerto Adolfo Suárez Madrid-Barajas','Madrid','España','Europe/Madrid'),
+('PTY','Aeropuerto Internacional de Tocumen','Ciudad de Panamá','Panamá','America/Panama'),
 ('UIO','Aeropuerto Internacional Mariscal Sucre','Quito','Ecuador','America/Guayaquil') on conflict (code) do update set name=excluded.name, city=excluded.city, country=excluded.country, timezone=excluded.timezone;
 
 insert into public.airlines (code,name,logo_url) values
@@ -24,7 +24,7 @@ insert into public.airlines (code,name,logo_url) values
 ('AV','Avianca','https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=200'),
 ('H2','Sky Airline','https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=200'),
 ('IB','Iberia','https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=200'),
-('AM','Aerom?xico','https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=200'),
+('AM','Aeroméxico','https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=200'),
 ('CM','Copa Airlines','https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=200') on conflict (code) do update set name=excluded.name, logo_url=excluded.logo_url;
 
 insert into public.baggage_options (code,name,weight_kg,price,active) values
@@ -165,9 +165,9 @@ end $$;
 
 -- Usuario admin de prueba (crear primero en Supabase Auth con este email)
 -- Email: admin@aeroperu.com  Password: Admin123!
--- El trigger handle_new_user lo promueve a rol admin autom?ticamente.
+-- El trigger handle_new_user lo promueve a rol admin automáticamente.
 -- Si ya existe en auth.users, forzamos el rol en profiles:
-update public.profiles set role='admin', full_name='Administrador AeroPer?'
+update public.profiles set role='admin', full_name='Administrador AeroPerú'
 where email='admin@aeroperu.com';
 
 -- Perfil cliente demo (si se crea el usuario demo@aeroperu.com)
