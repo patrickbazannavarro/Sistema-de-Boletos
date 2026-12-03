@@ -6,7 +6,7 @@ const { rpc, from } = vi.hoisted(() => ({
 }))
 vi.mock('@/lib/supabase', () => ({ supabase: { rpc, from } }))
 
-import { processPayment, searchFlights } from '@/lib/api'
+import { cancelBooking, checkinBooking, createBooking, processPayment, searchFlights } from '@/lib/api'
 
 describe('api', () => {
   beforeEach(() => { rpc.mockReset(); from.mockReset() })
@@ -21,5 +21,25 @@ describe('api', () => {
   it('processPayment throws on rpc error', async () => {
     rpc.mockResolvedValue({ data: null, error: new Error('fail') })
     await expect(processPayment({ p_booking_id: 'b1' })).rejects.toThrow('fail')
+  })
+
+  it('searchFlights throws on rpc error', async () => {
+    rpc.mockResolvedValue({ data: null, error: new Error('search failed') })
+    await expect(searchFlights({ origin: 'LIM', destination: 'CUZ', date: '2026-12-10' })).rejects.toThrow('search failed')
+  })
+
+  it('createBooking throws on rpc error', async () => {
+    rpc.mockResolvedValue({ data: null, error: new Error('booking failed') })
+    await expect(createBooking({ p_flight_id: 'f1' })).rejects.toThrow('booking failed')
+  })
+
+  it('cancelBooking throws on rpc error', async () => {
+    rpc.mockResolvedValue({ data: null, error: new Error('cancel failed') })
+    await expect(cancelBooking('b1', 'u1')).rejects.toThrow('cancel failed')
+  })
+
+  it('checkinBooking throws on rpc error', async () => {
+    rpc.mockResolvedValue({ data: null, error: new Error('checkin failed') })
+    await expect(checkinBooking('b1', 'u1')).rejects.toThrow('checkin failed')
   })
 })
